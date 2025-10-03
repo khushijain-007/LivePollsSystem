@@ -1,0 +1,77 @@
+.student-list h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+.students-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.no-students {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  padding: 20px;
+}
+
+.student-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+  transition: all 0.3s ease;
+}
+
+.student-item:hover {
+  background: #e9ecef;
+  transform: translateY(-1px);
+}
+
+.student-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.student-name {
+  font-weight: 600;
+  color: #333;
+}
+
+.vote-status {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.vote-status.voted {
+  color: #28a745;
+}
+
+.vote-status.not-voted {
+  color: #ffc107;
+}
+
+.remove-student-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.remove-student-btn:hover {
+  background: #c82333;
+}

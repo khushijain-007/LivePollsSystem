@@ -2,93 +2,158 @@
 
 A real-time polling application built with React frontend and Node.js backend using Socket.IO for live updates.
 
-## Project Structure
-
-```
-live-polling-system/
-├── frontend/          # React frontend application
-│   ├── src/
-│   ├── public/
-│   └── package.json
-├── backend/           # Node.js backend server
-│   └── package.json
-└── README.md
-```
-
 ## Features
 
-- Real-time polling with Socket.IO
-- React frontend for interactive user interface
-- Express.js backend API
-- Live vote updates across all connected clients
+### Teacher Features
+- ✅ Create polls with multiple options
+- ✅ Set configurable time limits (30s, 1min, 2min, 5min)
+- ✅ View live results in real-time
+- ✅ Restrict creating new polls until current one is closed
+- ✅ Remove students from the session
+- ✅ View past poll results
+- ✅ Chat with students
 
-## Technologies Used
+### Student Features
+- ✅ Enter unique name on first visit
+- ✅ Submit answers within time limit
+- ✅ View live results after voting
+- ✅ Chat with teacher and other students
 
-### Frontend
-- React 18
-- Vite (build tool)
-- Socket.IO client
+### Real-time Features
+- ✅ Socket.IO integration for instant updates
+- ✅ Live vote counting
+- ✅ Real-time chat
+- ✅ Automatic poll closing with timer
 
-### Backend
-- Node.js
-- Express.js
-- Socket.IO
-- CORS enabled for cross-origin requests
+## Quick Start
 
-## Getting Started
+### 1. Install Dependencies
 
-### Prerequisites
-- Node.js (v14 or higher)
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
+**Backend:**
 ```bash
-git clone https://github.com/yourusername/live-polling-system.git
-cd live-polling-system
-```
-
-2. Install backend dependencies:
-```bash
-cd backend
+cd livePollingSystem/backend
 npm install
 ```
 
-3. Install frontend dependencies:
+**Frontend:**
 ```bash
-cd ../frontend
+cd livePollingSystem/frontend
 npm install
 ```
 
-### Running the Application
+### 2. Start the Application
 
-1. Start the backend server:
+**Terminal 1 - Backend:**
 ```bash
-cd backend
+cd livePollingSystem/backend
 npm start
 ```
 
-2. In a new terminal, start the frontend development server:
+**Terminal 2 - Frontend:**
 ```bash
-cd frontend
+cd livePollingSystem/frontend
 npm run dev
 ```
 
-3. Open your browser and navigate to `http://localhost:5173` (or the port shown in the terminal)
+### 3. Access the Application
 
-## Development
+- Open your browser and go to `http://localhost:5173`
+- Choose your role (Teacher or Student)
+- Start polling!
 
-The backend server runs on port 3000 and serves the API endpoints. The frontend development server runs on port 5173 and connects to the backend via Socket.IO for real-time communication.
+## Usage
 
-## Contributing
+### For Teachers:
+1. Click "Teacher" to access the teacher dashboard
+2. Create a new poll with your question and options
+3. Set the time limit (30s to 5 minutes)
+4. Watch live results as students vote
+5. Close the poll manually or let it auto-close
+6. View past poll results
+7. Manage connected students
+8. Chat with students
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+### For Students:
+1. Click "Student" to access the student dashboard
+2. Enter your unique name
+3. Wait for the teacher to start a poll
+4. Vote on the active poll within the time limit
+5. View live results
+6. Chat with teacher and other students
 
-## License
+## Technical Implementation
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+### Frontend (React + Redux)
+- **State Management**: Redux Toolkit for centralized state
+- **Routing**: React Router for navigation
+- **Real-time**: Socket.IO client for live updates
+- **UI/UX**: Responsive design with modern CSS
+- **Components**: Modular component architecture
+
+### Backend (Node.js + Socket.IO)
+- **Server**: Express.js with Socket.IO
+- **Real-time**: WebSocket connections for live updates
+- **Data**: In-memory storage for polls and students
+- **CORS**: Enabled for cross-origin requests
+
+### Key Features Implemented:
+- ✅ Role-based access (Teacher/Student)
+- ✅ Real-time polling with Socket.IO
+- ✅ Configurable time limits
+- ✅ Live vote counting and results
+- ✅ Student management (add/remove)
+- ✅ Chat functionality
+- ✅ Past poll results storage
+- ✅ Responsive design
+- ✅ Error handling and loading states
+
+## Project Structure
+
+```
+livePollingSystem/
+├── backend/
+│   ├── index.js          # Main server file
+│   └── package.json       # Backend dependencies
+├── frontend/
+│   ├── src/
+│   │   ├── components/    # React components
+│   │   ├── store/         # Redux store and slices
+│   │   ├── services/      # Socket.IO service
+│   │   └── App.jsx        # Main app component
+│   └── package.json       # Frontend dependencies
+└── README.md
+```
+
+## Testing the Application
+
+1. **Start both servers** (backend on port 3000, frontend on port 5173)
+2. **Open multiple browser tabs/windows**
+3. **Test Teacher Flow:**
+   - Open one tab as Teacher
+   - Create a poll with multiple options
+   - Set a time limit
+   - Watch live results
+4. **Test Student Flow:**
+   - Open another tab as Student
+   - Enter a unique name
+   - Vote on the active poll
+   - View live results
+5. **Test Real-time Features:**
+   - Vote from multiple student tabs
+   - Watch results update in real-time
+   - Test chat functionality
+   - Test poll auto-closing
+
+## Browser Compatibility
+
+- Chrome (recommended)
+- Firefox
+- Safari
+- Edge
+
+## Troubleshooting
+
+- **Connection Issues**: Ensure backend is running on port 3000
+- **CORS Errors**: Check that backend CORS is properly configured
+- **Socket Errors**: Verify Socket.IO client/server versions match
+- **Build Issues**: Run `npm install` in both frontend and backend directories
